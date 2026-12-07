@@ -1170,7 +1170,7 @@ async function loadMinyaWeather(){
  if(!select||!result)return;
  const parts=select.value.split(","),lat=parts[0],lon=parts[1],center=select.options[select.selectedIndex].text;
  result.innerHTML='<div class="weather-status">⏳ جارٍ تحديث حالة الطقس لـ '+center+'...</div>';
- const url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=Africa%2FCairo&wind_speed_unit=kmh";
+ const url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=6&timezone=Africa%2FCairo&wind_speed_unit=kmh";
  try{
   const response=await fetch(url,{cache:"no-store"});
   if(!response.ok)throw new Error("weather request failed");
@@ -1188,12 +1188,12 @@ async function loadMinyaWeather(){
    ["🌧️ الأمطار الآن",Number(c.precipitation||0).toFixed(1)+" مم"]
   ];
   const statHtml=stats.map(x=>'<div class="weather-stat">'+x[0]+'<b>'+x[1]+'</b></div>').join("");
-  const days=d.time.map((day,i)=>{
+  const days=d.time.slice(0,6).map((day,i)=>{
    const di=minyaWeatherInfo(d.weather_code[i]);
    const label=new Intl.DateTimeFormat("ar-EG",{weekday:"short",day:"numeric"}).format(new Date(day+"T12:00:00"));
    return '<div class="weather-day">'+label+'<span class="day-icon">'+di[1]+'</span>'+di[0]+'<br><b>'+Math.round(d.temperature_2m_max[i])+'° / '+Math.round(d.temperature_2m_min[i])+'°</b><br><small>احتمال المطر '+(d.precipitation_probability_max[i]??0)+'%</small></div>';
   }).join("");
-  result.innerHTML='<div class="weather-current"><div class="weather-main"><span class="weather-icon">'+info[1]+'</span><div><div class="weather-temp">'+Math.round(c.temperature_2m)+'°م</div><div class="weather-desc">'+info[0]+'</div></div></div><div style="text-align:left"><b>'+center+'</b><div class="weather-desc">'+dateLabel+'</div></div></div><div class="weather-meta">'+statHtml+'</div><div class="weather-title" style="font-size:16px;margin:14px 2px 8px">توقعات الأيام السبعة القادمة</div><div class="weather-days">'+days+'</div><div class="weather-status">آخر تحديث للبيانات: '+updated+' — التوقعات آلية وقد تختلف الظروف من قرية لأخرى داخل المركز.</div>';
+  result.innerHTML='<div class="weather-current"><div class="weather-main"><span class="weather-icon">'+info[1]+'</span><div><div class="weather-temp">'+Math.round(c.temperature_2m)+'°م</div><div class="weather-desc">'+info[0]+'</div></div></div><div style="text-align:left"><b>'+center+'</b><div class="weather-desc">'+dateLabel+'</div></div></div><div class="weather-meta">'+statHtml+'</div><div class="weather-title" style="font-size:16px;margin:14px 2px 8px">توقعات الأيام الستة القادمة</div><div class="weather-days">'+days+'</div><div class="weather-status">آخر تحديث للبيانات: '+updated+' — التوقعات آلية وقد تختلف الظروف من قرية لأخرى داخل المركز.</div>';
  }catch(error){
   result.innerHTML='<div class="weather-status">تعذر تحميل الطقس حاليًا. اتأكد من اتصال الإنترنت واضغط «تحديث الطقس» مرة تانية.</div>';
  }
