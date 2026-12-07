@@ -1,4 +1,4 @@
-const CACHE_NAME = "qamh-ershad-minya-v39";
+const CACHE_NAME = "qamh-ershad-minya-v40";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./minya-extension-logo.svg"];
 
 self.addEventListener("install", event => {
